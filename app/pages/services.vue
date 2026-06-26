@@ -1,7 +1,7 @@
 <template>
   <div class="pt-20">
     <!-- Hero Section -->
-    <section class="py-20 bg-gradient-to-br from-purple-50 to-pink-100 dark:from-slate-900 dark:to-slate-800">
+    <section class="py-20 bg-gradient-to-br from-amber-50 to-yellow-100 dark:from-slate-950 dark:to-slate-900">
       <div class="container mx-auto px-6">
         <div class="text-center max-w-3xl mx-auto animate-fade-in">
           <h1 class="text-5xl md:text-6xl font-bold text-slate-800 dark:text-white mb-6">
@@ -16,7 +16,7 @@
     </section>
 
     <!-- Services Grid -->
-    <section class="py-20 bg-white dark:bg-slate-900">
+    <section class="py-20 bg-white dark:bg-slate-950">
       <div class="container mx-auto px-6">
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <div 
@@ -26,7 +26,7 @@
             :style="`animation-delay: ${index * 0.1}s`"
           >
             <!-- Background Gradient -->
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-yellow-500/5 dark:from-teal-500/5 dark:to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             
             <!-- Icon -->
             <div class="relative z-10 w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
@@ -60,7 +60,7 @@
                   <span class="text-2xl font-bold text-slate-800 dark:text-white">{{ service.price }}</span>
                   <span class="text-slate-500 dark:text-slate-400 text-sm ml-1">{{ service.priceNote }}</span>
                 </div>
-                <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-xl font-semibold transition-all duration-300 hover:scale-105 group-hover:shadow-lg">
+                <button class="bg-amber-500 hover:bg-amber-600 dark:bg-teal-500 dark:hover:bg-teal-600 text-slate-900 dark:text-slate-950 px-6 py-2 rounded-xl font-semibold transition-all duration-300 hover:scale-105 group-hover:shadow-lg">
                   Get Started
                 </button>
               </div>
@@ -69,7 +69,7 @@
             <!-- Popular Badge -->
             <div 
               v-if="service.popular" 
-              class="absolute top-6 right-6 bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full"
+              class="absolute top-6 right-6 bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-teal-400 dark:to-teal-500 text-white dark:text-slate-950 text-xs font-bold px-3 py-1 rounded-full"
             >
               POPULAR
             </div>
@@ -79,7 +79,7 @@
     </section>
 
     <!-- Process Section -->
-    <section class="py-20 bg-slate-50 dark:bg-slate-800">
+    <section class="py-20 bg-slate-50 dark:bg-slate-900">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16 animate-fade-in">
           <h2 class="text-4xl font-bold text-slate-800 dark:text-white mb-4">My Process</h2>
@@ -101,8 +101,8 @@
               :style="`animation-delay: ${index * 0.1}s`"
             >
               <!-- Step Number -->
-              <div class="w-16 h-16 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center border-4 border-slate-50 dark:border-slate-800 shadow-lg z-10 flex-shrink-0">
-                <span class="text-xl font-bold text-blue-600 dark:text-blue-400">{{ index + 1 }}</span>
+              <div class="w-16 h-16 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center border-4 border-slate-50 dark:border-slate-900 shadow-lg z-10 flex-shrink-0">
+                <span class="text-xl font-bold text-amber-600 dark:text-teal-400">{{ index + 1 }}</span>
               </div>
 
               <!-- Content -->
@@ -129,7 +129,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="py-20 bg-white dark:bg-slate-900">
+    <section class="py-20 bg-white dark:bg-slate-950">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16 animate-fade-in">
           <h2 class="text-4xl font-bold text-slate-800 dark:text-white mb-4">Frequently Asked Questions</h2>
@@ -153,7 +153,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+    <section class="py-20 bg-gradient-to-r from-amber-500 to-yellow-500 dark:from-teal-500 dark:to-teal-650 text-slate-900 dark:text-slate-950">
       <div class="container mx-auto px-6 text-center">
         <div class="max-w-3xl mx-auto animate-fade-in">
           <h2 class="text-4xl font-bold mb-6">Ready to Start Your Project?</h2>
@@ -162,10 +162,10 @@
             Get in touch for a free consultation.
           </p>
           <div class="flex flex-wrap justify-center gap-4">
-            <a href="/contact" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-xl">
+            <a href="/contact" class="bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-xl">
               Start a Project
             </a>
-            <a href="#contact" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300">
+            <a href="#contact" class="border-2 border-slate-900 text-slate-900 px-8 py-4 rounded-xl font-semibold hover:bg-slate-900 hover:text-white transition-all duration-300">
               Schedule a Call
             </a>
           </div>
@@ -177,7 +177,7 @@
 
 <script setup>
 useSeoMeta({
-  title: 'Services - John Doe',
+  title: 'Services - Yonas Getaw',
   description: 'Professional web development services including custom web applications, mobile apps, and UI/UX design.'
 })
 
@@ -364,7 +364,7 @@ const faqs = [
 
 <style scoped>
 .gradient-text {
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  background: linear-gradient(135deg, #8b5cf6, #eab308);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

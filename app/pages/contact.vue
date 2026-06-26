@@ -192,7 +192,7 @@
     <section class="py-20 bg-slate-50 dark:bg-slate-800">
       <div class="container mx-auto px-6">
         <div class="text-center mb-12 animate-fade-in">
-          <h2 class="text-4xl font-bold text-slate-800 dark:text-white mb-4">Located in New York</h2>
+          <h2 class="text-4xl font-bold text-slate-800 dark:text-white mb-4">Located in Ethiopia</h2>
           <p class="text-xl text-slate-600 dark:text-slate-400">
             Serving clients worldwide with remote collaboration
           </p>
@@ -201,7 +201,7 @@
         <!-- Map Placeholder -->
         <div class="max-w-4xl mx-auto bg-white dark:bg-slate-700 rounded-2xl p-8 shadow-lg">
           <div class="w-full h-96 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center text-white font-semibold text-xl">
-            🌍 Interactive Map - New York, NY
+            🌍 Interactive Map - Addis Abeba, Ethiopia
           </div>
           
           <!-- Location Info -->
@@ -213,13 +213,13 @@
             </div>
             <div>
               <div class="text-2xl font-bold text-slate-800 dark:text-white">🕐</div>
-              <h3 class="font-semibold text-slate-800 dark:text-white mt-2">EST Timezone</h3>
+              <h3 class="font-semibold text-slate-800 dark:text-white mt-2">EAT Timezone</h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm">9:00 AM - 6:00 PM</p>
             </div>
             <div>
               <div class="text-2xl font-bold text-slate-800 dark:text-white">💬</div>
               <h3 class="font-semibold text-slate-800 dark:text-white mt-2">Multiple Languages</h3>
-              <p class="text-slate-600 dark:text-slate-400 text-sm">English & Spanish</p>
+              <p class="text-slate-600 dark:text-slate-400 text-sm">English & Amharic</p>
             </div>
           </div>
         </div>
@@ -230,8 +230,8 @@
 
 <script setup>
 useSeoMeta({
-  title: 'Contact - John Doe',
-  description: 'Get in touch with John Doe for web development projects, consultations, and collaborations.'
+  title: 'Contact - Yonas Getaw',
+  description: 'Get in touch with Yonas Getaw for web development projects, consultations, and collaborations.'
 })
 
 const form = ref({
@@ -254,7 +254,7 @@ const contactInfo = [
   { 
     type: 'Phone', 
     value: '0954447749',
-    description: 'Mon - Fri, 9am - 6pm EST',
+    description: 'Mon - Fri, 9am - 6pm EAT',
     icon: '📱' 
   },
   { 
@@ -272,11 +272,11 @@ const contactInfo = [
 ]
 
 const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com/yonasgetaw', icon: '🐙' },
+  { name: 'GitHub', url: 'https://github.com/YonasGetaw', icon: '🐙' },
   { name: 'LinkedIn', url: '#', icon: '💼' },
-  { name: 'Twitter', url: '#', icon: '🐦' },
-  { name: 'Instagram', url: '#', icon: '📷' },
-  { name: 'Dribbble', url: '#', icon: '🎨' }
+  { name: 'Telegram', url: 'https://t.me/ARSENAL2130', icon: '✈️' },
+  { name: 'Twitter', url: 'https://x.com/yonasgetaw5444', icon: '🐦' },
+  { name: 'Instagram', url: 'https://www.instagram.com/yonasgetaw5444', icon: '📷' }
 ]
 
 const handleSubmit = async () => {

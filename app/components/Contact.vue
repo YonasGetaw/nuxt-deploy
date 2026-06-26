@@ -1,314 +1,245 @@
 <template>
-  <div class="min-h-screen pt-20 relative overflow-hidden">
-    <!-- Animated Background -->
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10">
-      <!-- Floating Particles -->
-      <div class="absolute inset-0">
-        <div 
-          v-for="i in 15" 
-          :key="i"
-          class="absolute rounded-full bg-blue-500/20 animate-float"
-          :style="{
-            width: `${Math.random() * 20 + 10}px`,
-            height: `${Math.random() * 20 + 10}px`,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 5}s`,
-            animationDuration: `${Math.random() * 10 + 10}s`
-          }"
-        ></div>
-      </div>
-      
-      <!-- Animated Grid -->
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute inset-0" style="
-          background-image: 
-            linear-gradient(rgba(59, 130, 246, 0.3) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.3) 1px, transparent 1px);
-          background-size: 50px 50px;
-          animation: gridMove 20s linear infinite;
-        "></div>
-      </div>
+  <section id="contact" class="py-24 relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200/60 dark:border-slate-800/60">
+    <!-- Premium background glowing gradient effects -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-yellow-500/5 dark:bg-teal-500/[0.015] rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-amber-500/5 dark:bg-teal-500/[0.015] rounded-full blur-3xl"></div>
     </div>
 
-    <div class="relative z-10">
-      <!-- Hero Section -->
-      <section class="py-20 text-center">
-        <div class="container mx-auto px-6">
-          <!-- Animated Title -->
-          <div class="relative inline-block mb-8">
-            <div class="absolute -inset-4 bg-blue-500/20 rounded-2xl blur-xl animate-pulse"></div>
-            <h1 class="relative text-7xl md:text-8xl font-black text-slate-900 dark:text-white">
-              LET'S
-              <span class="block text-5xl md:text-6xl bg-gradient-to-r from-pink-600 via-pink-600 to-amber-600 bg-clip-text text-transparent animate-gradient">
-                CREATE MAGIC
-              </span>
-            </h1>
-          </div>
-          
-          <p class="text-2xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-12">
-            Your vision + my expertise = 
-            <span class="font-bold text-blue-600 dark:text-blue-400">something extraordinary</span>
-          </p>
+    <div class="container mx-auto px-6 relative z-10 max-w-6xl">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <h2 class="font-heading text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white leading-[1.05] tracking-tight mb-6">
+          LET'S CREATE <span class="text-yellow-500 dark:text-teal-400">MAGIC</span>
+        </h2>
+        <p class="font-body text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          Have an idea or a project in mind? Let's collaborate and build something extraordinary.
+        </p>
+      </div>
 
-          <!-- Animated CTA -->
-          <button 
-            @click="scrollToForm"
-            class="group relative overflow-hidden bg-gradient-to-r from-pink-600 to-amber-600 text-white px-12 py-6 rounded-2xl font-bold text-xl hover:scale-105 transition-transform duration-500 shadow-2xl hover:shadow-blue-500/25"
-          >
-            <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-            <span class="relative flex items-center space-x-3">
-              <span>START YOUR PROJECT</span>
-              <span class="transform group-hover:rotate-90 transition-transform duration-500">⚡</span>
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section class="py-20">
-        <div class="container mx-auto px-6">
-          <div class="grid lg:grid-cols-2 gap-12 items-start">
-            <!-- Interactive Contact Cards -->
-            <div class="space-y-6">
-              <!-- Main Contact Card -->
-              <div class="group relative">
-                <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-                <div class="relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 dark:border-slate-700/50 shadow-2xl">
-                  <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-6">
-                    GET IN <span class="text-pink-600 dark:text-pink-600">TOUCH</span>
-                  </h2>
-                  
-                  <div class="space-y-6">
-                    <!-- Email -->
-                    <div 
-                      @click="copyEmail"
-                      class="group/item flex items-center space-x-4 p-4 rounded-2xl bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border border-white/30 dark:border-slate-600/50 hover:scale-105 transition-all duration-300 cursor-pointer"
-                    >
-                      <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg group-hover/item:scale-110 transition-transform duration-300">
-                        <img 
-                          src="https://cdn-icons-png.flaticon.com/512/732/732200.png" 
-                          alt="Email"
-                          class="w-6 h-6"
-                        />
-                      </div>
-                      <div class="flex-1">
-                        <p class="font-bold text-slate-900 dark:text-white text-lg">Email</p>
-                        <p class="text-slate-600 dark:text-slate-400">yonasgetaw5444@gmail.com</p>
-                      </div>
-                      <div class="opacity-0 group-hover/item:opacity-100 transition-opacity duration-300">
-                        <span class="text-blue-600 dark:text-blue-400 font-bold">COPY</span>
-                      </div>
-                    </div>
-
-                    <!-- Phone -->
-                    <div 
-                      @click="copyPhone"
-                      class="group/item flex items-center space-x-4 p-4 rounded-2xl bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border border-white/30 dark:border-slate-600/50 hover:scale-105 transition-all duration-300 cursor-pointer"
-                    >
-                      <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center shadow-lg group-hover/item:scale-110 transition-transform duration-300">
-                        <img 
-                          src="https://cdn-icons-png.flaticon.com/512/126/126341.png" 
-                          alt="Phone"
-                          class="w-6 h-6"
-                        />
-                      </div>
-                      <div class="flex-1">
-                        <p class="font-bold text-slate-900 dark:text-white text-lg">Phone</p>
-                        <p class="text-slate-600 dark:text-slate-400">0954447749</p>
-                      </div>
-                      <div class="opacity-0 group-hover/item:opacity-100 transition-opacity duration-300">
-                        <span class="text-green-600 dark:text-green-400 font-bold">COPY</span>
-                      </div>
-                    </div>
-
-                    <!-- Location -->
-                    <div class="flex items-center space-x-4 p-4 rounded-2xl bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border border-white/30 dark:border-slate-600/50">
-                      <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg">
-                        <img 
-                          src="https://cdn-icons-png.flaticon.com/512/684/684809.png" 
-                          alt="Location"
-                          class="w-6 h-6"
-                        />
-                      </div>
-                      <div>
-                        <p class="font-bold text-slate-900 dark:text-white text-lg">Location</p>
-                        <p class="text-slate-600 dark:text-slate-400">Addis Abeba, Ethiopia</p>
-                      </div>
-                    </div>
+      <!-- Main Contact Grid -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Contact Info Column (Left) -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/60 dark:border-slate-700/60 shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <h3 class="font-heading text-2xl font-extrabold text-slate-900 dark:text-white mb-6 uppercase tracking-tight">
+                Get In Touch
+              </h3>
+              
+              <!-- Direct Contact Channels -->
+              <div class="space-y-4">
+                <!-- Email Card -->
+                <div 
+                  @click="copyEmail"
+                  class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 hover:border-yellow-500 dark:hover:border-teal-400/50 hover:bg-white dark:hover:bg-slate-900 transition-all duration-300 cursor-pointer"
+                >
+                  <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-yellow-600 dark:text-teal-400 flex items-center justify-center font-bold text-xl group-hover:scale-105 transition-transform duration-300">
+                    ✉️
                   </div>
-
-                  <!-- Status -->
-                  <div class="mt-6 p-4 bg-gradient-to-r from-amber-500 to-amber-500 rounded-2xl text-white">
-                    <div class="flex items-center justify-between">
-                      <div class="flex items-center space-x-3">
-                        <div class="w-3 h-3 bg-white rounded-full animate-pulse"></div>
-                        <span class="font-bold">AVAILABLE FOR NEW PROJECTS</span>
-                      </div>
-                      <span class="text-green-100">Response: 2-4 hours</span>
-                    </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-heading font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">Email</p>
+                    <p class="font-body text-sm text-slate-600 dark:text-slate-400 truncate">yonasgetaw5444@gmail.com</p>
+                  </div>
+                  <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs font-heading font-bold text-yellow-600 dark:text-teal-400">
+                    COPY
                   </div>
                 </div>
-              </div>
 
-              <!-- Social Links -->
-              <div class="grid grid-cols-4 gap-4">
-                <a 
-                  v-for="social in socials" 
-                  :key="social.name"
-                  :href="social.url"
-                  target="_blank"
-                  class="group relative p-4 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/20 dark:border-slate-700/50 hover:scale-110 transition-all duration-300 shadow-lg text-center"
+                <!-- Phone Card -->
+                <div 
+                  @click="copyPhone"
+                  class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 hover:border-yellow-500 dark:hover:border-teal-400/50 hover:bg-white dark:hover:bg-slate-900 transition-all duration-300 cursor-pointer"
                 >
-                  <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center group-hover:scale-125 transition-transform duration-300">
-                    <img 
-                      :src="social.logo" 
-                      :alt="social.name"
-                      class="w-6 h-6"
-                    />
+                  <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-yellow-600 dark:text-teal-400 flex items-center justify-center font-bold text-xl group-hover:scale-105 transition-transform duration-300">
+                    📞
                   </div>
-                  <div class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ social.name }}</div>
-                </a>
-              </div>
-            </div>
-
-            <!-- Ultimate Contact Form -->
-            <div 
-              ref="formSection"
-              class="group relative"
-            >
-              <div class="absolute -inset-4 bg-gradient-to-r from-pink-500 to-amber-500 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-              <div class="relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 dark:border-slate-700/50 shadow-2xl">
-                <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-2">
-                  SEND <span class="text-pink-600 dark:text-pink-400">MESSAGE</span>
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 mb-8">I'll get back to you within 24 hours</p>
-
-                <form @submit.prevent="sendMessage" class="space-y-6">
-                  <!-- Name & Email -->
-                  <div class="grid md:grid-cols-2 gap-4">
-                    <div class="group/input">
-                      <input 
-                        v-model="form.name" 
-                        type="text" 
-                        placeholder="Your Name" 
-                        required
-                        class="w-full px-4 py-4 rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm focus:border-blue-500 focus:scale-105 transition-all duration-300 outline-none"
-                      >
-                    </div>
-                    <div class="group/input">
-                      <input 
-                        v-model="form.email" 
-                        type="email" 
-                        placeholder="Your Email" 
-                        required
-                        class="w-full px-4 py-4 rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm focus:border-blue-500 focus:scale-105 transition-all duration-300 outline-none"
-                      >
-                    </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-heading font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">Phone</p>
+                    <p class="font-body text-sm text-slate-600 dark:text-slate-400 truncate">0954447749</p>
                   </div>
+                  <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs font-heading font-bold text-yellow-600 dark:text-teal-400">
+                    COPY
+                  </div>
+                </div>
 
-                  <!-- Project Type -->
+                <!-- Location Card -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-yellow-600 dark:text-teal-400 flex items-center justify-center font-bold text-xl">
+                    📍
+                  </div>
                   <div>
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                      <button
-                        v-for="type in projectTypes"
-                        :key="type"
-                        type="button"
-                        @click="form.project = type"
-                        class="p-4 rounded-2xl border-2 font-bold transition-all duration-300 hover:scale-105"
-                        :class="form.project === type 
-                          ? 'border-blue-500 bg-blue-500 text-white shadow-lg' 
-                          : 'border-slate-300 dark:border-slate-600 bg-white/50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 hover:border-blue-400'"
-                      >
-                        {{ type }}
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Message -->
-                  <div class="group/input">
-                    <textarea 
-                      v-model="form.message" 
-                      rows="5" 
-                      placeholder="Tell me about your amazing project..." 
-                      required
-                      class="w-full px-4 py-4 rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm focus:border-blue-500 focus:scale-105 transition-all duration-300 outline-none resize-none"
-                    ></textarea>
-                  </div>
-
-                  <!-- Submit Button -->
-                  <button 
-                    type="submit" 
-                    :disabled="sending"
-                    class="w-full group/btn relative overflow-hidden bg-gradient-to-r from-pink-600 to-amber-600 hover:from-amber-700 hover:to-pink-700 disabled:from-slate-400 disabled:to-slate-500 text-white py-5 rounded-2xl font-bold text-lg transition-all duration-500 hover:scale-105 hover:shadow-2xl disabled:hover:scale-100 shadow-lg"
-                  >
-                    <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000"></div>
-                    <span class="relative flex items-center justify-center space-x-3">
-                      <span v-if="!sending" class="flex items-center space-x-3">
-                        <span>SEND MESSAGE</span>
-                        <span class="transform group-hover/btn:rotate-90 transition-transform duration-500">🚀</span>
-                      </span>
-                      <span v-else class="flex items-center space-x-3">
-                        <div class="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                        <span>SENDING...</span>
-                      </span>
-                    </span>
-                  </button>
-                </form>
-
-                <!-- Success Animation -->
-                <div 
-                  v-if="success"
-                  class="absolute inset-0 bg-gradient-to-br from-green-500 to-emerald-500 rounded-3xl flex items-center justify-center animate-scale-up"
-                >
-                  <div class="text-center text-white">
-                    <div class="text-6xl mb-4 animate-bounce">🎉</div>
-                    <h3 class="text-3xl font-black mb-2">MESSAGE SENT!</h3>
-                    <p class="text-green-100">I'll get back to you within 24 hours</p>
-                  </div>
-                </div>
-
-                <!-- Error Message -->
-                <div 
-                  v-if="error"
-                  class="absolute inset-0 bg-gradient-to-br from-red-500 to-pink-500 rounded-3xl flex items-center justify-center animate-scale-up"
-                >
-                  <div class="text-center text-white">
-                    <div class="text-6xl mb-4">❌</div>
-                    <h3 class="text-3xl font-black mb-2">SENDING FAILED</h3>
-                    <p class="text-red-100">{{ error }}</p>
-                    <button 
-                      @click="error = ''"
-                      class="mt-4 px-6 py-2 bg-white/20 rounded-xl hover:bg-white/30 transition-all duration-300"
-                    >
-                      Try Again
-                    </button>
+                    <p class="font-heading font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">Location</p>
+                    <p class="font-body text-sm text-slate-600 dark:text-slate-400">Addis Abeba, Ethiopia</p>
                   </div>
                 </div>
               </div>
             </div>
+
+            <!-- Availability Status Badge -->
+            <div class="mt-8 p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-800/30 rounded-2xl">
+              <div class="flex items-center gap-3">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <div class="flex-1">
+                  <p class="font-heading font-bold text-emerald-800 dark:text-emerald-400 text-xs uppercase tracking-wider">Available for new projects</p>
+                  <p class="font-body text-xs text-emerald-600/80 dark:text-emerald-400/60 mt-0.5">Average response time: 2-4 hours</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Shortcuts -->
+          <div class="grid grid-cols-5 gap-2">
+            <a 
+              v-for="social in socials" 
+              :key="social.name"
+              :href="social.url"
+              target="_blank"
+              class="group bg-white dark:bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-200/60 dark:border-slate-800/60 shadow-sm text-center no-underline hover:-translate-y-1 hover:border-yellow-500 dark:hover:border-teal-400/50 transition-all duration-300"
+            >
+              <div class="w-8 h-8 sm:w-10 sm:h-10 mx-auto mb-1 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <img 
+                  :src="social.logo" 
+                  :alt="social.name"
+                  class="w-4 h-4 sm:w-5 sm:h-5 opacity-80 group-hover:opacity-100 transition-opacity"
+                />
+              </div>
+              <p class="font-heading font-bold text-slate-700 dark:text-slate-300 text-[9px] sm:text-[10px] tracking-wide truncate px-0.5" :title="social.name">{{ social.name }}</p>
+            </a>
           </div>
         </div>
-      </section>
 
-      <!-- Floating Action Button -->
-      <div class="fixed bottom-8 right-8 z-50">
-        <button 
-          @click="scrollToTop"
-          class="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300 animate-bounce"
-        >
-          <span class="text-white text-2xl transform rotate-90">➜</span>
-        </button>
+        <!-- Contact Form Column (Right) -->
+        <div class="lg:col-span-7">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/60 dark:border-slate-700/60 shadow-sm relative overflow-hidden h-full">
+            <h3 class="font-heading text-2xl font-extrabold text-slate-900 dark:text-white mb-2 uppercase tracking-tight">
+              Send Message
+            </h3>
+            <p class="font-body text-sm text-slate-500 dark:text-slate-400 mb-6">Let's discuss details of your project</p>
+            
+            <form @submit.prevent="sendMessage" class="space-y-5">
+              <div class="grid md:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block font-heading font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name</label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    v-model="form.name"
+                    required
+                    placeholder="Your name"
+                    class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-yellow-500 dark:focus:border-teal-500 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block font-heading font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Email Address</label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    v-model="form.email"
+                    required
+                    placeholder="your@email.com"
+                    class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-yellow-500 dark:focus:border-teal-500 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-heading font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Project Type</label>
+                <div class="flex flex-wrap gap-2">
+                  <button 
+                    v-for="type in projectTypes"
+                    :key="type"
+                    type="button"
+                    @click="form.project = type"
+                    :class="[
+                      'px-4 py-2.5 rounded-xl text-xs font-heading font-bold uppercase tracking-wider border transition-all duration-300',
+                      form.project === type 
+                        ? 'bg-yellow-500 dark:bg-teal-500 border-yellow-500 dark:border-teal-500 text-slate-950 shadow-md shadow-yellow-500/20 dark:shadow-teal-500/20' 
+                        : 'bg-slate-50 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-500'
+                    ]"
+                  >
+                    {{ type }}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block font-heading font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Project Message</label>
+                <textarea 
+                  id="message" 
+                  v-model="form.message"
+                  required
+                  rows="4"
+                  placeholder="Tell me about your project, goals, and timeline..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-yellow-500 dark:focus:border-teal-500 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit"
+                :disabled="sending"
+                class="w-full py-4 bg-gradient-to-r from-yellow-500 to-amber-600 dark:from-teal-500 dark:to-teal-600 disabled:from-slate-400 disabled:to-slate-500 text-slate-950 disabled:text-slate-600 font-heading font-black tracking-widest uppercase rounded-xl shadow-md hover:shadow-lg transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer border-none"
+              >
+                <span>{{ sending ? 'Sending Message...' : 'Send Message' }}</span>
+                <svg v-if="!sending" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Success Overlay Card -->
+            <Transition name="fade">
+              <div 
+                v-if="success"
+                class="absolute inset-0 bg-emerald-500 flex flex-col items-center justify-center text-center p-8 z-20"
+              >
+                <div class="text-6xl mb-4 animate-bounce">🎉</div>
+                <h4 class="font-heading text-3xl font-extrabold text-white mb-2 uppercase tracking-tight">Message Sent!</h4>
+                <p class="font-body text-emerald-100 text-base max-w-sm">
+                  Thank you for reaching out, Yonas. I will get back to you within 24 hours.
+                </p>
+                <button 
+                  @click="success = false" 
+                  class="mt-6 px-6 py-2.5 bg-white text-emerald-800 font-heading font-bold text-xs tracking-wider uppercase rounded-xl hover:bg-emerald-50 transition-colors cursor-pointer"
+                >
+                  Send another message
+                </button>
+              </div>
+            </Transition>
+
+            <!-- Error Overlay Card -->
+            <Transition name="fade">
+              <div 
+                v-if="error"
+                class="absolute inset-0 bg-rose-600 flex flex-col items-center justify-center text-center p-8 z-20"
+              >
+                <div class="text-6xl mb-4">❌</div>
+                <h4 class="font-heading text-3xl font-extrabold text-white mb-2 uppercase tracking-tight">Sending Failed</h4>
+                <p class="font-body text-rose-100 text-sm max-w-sm">
+                  {{ error }}
+                </p>
+                <button 
+                  @click="error = ''" 
+                  class="mt-6 px-6 py-2.5 bg-white text-rose-800 font-heading font-bold text-xs tracking-wider uppercase rounded-xl hover:bg-rose-50 transition-colors cursor-pointer"
+                >
+                  Try Again
+                </button>
+              </div>
+            </Transition>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
-// Import EmailJS SDK
-import emailjs from '@emailjs/browser';
+import { ref, onMounted, watch } from 'vue'
+import emailjs from '@emailjs/browser'
 
-// Ultimate reactive data
 const form = ref({
   name: '',
   email: '',
@@ -318,48 +249,47 @@ const form = ref({
 const sending = ref(false)
 const success = ref(false)
 const error = ref('')
-const formSection = ref(null)
 
-// EmailJS Configuration - YOUR ACTUAL CREDENTIALS
 const EMAILJS_CONFIG = {
   SERVICE_ID: 'service_4wrdy6x',
   TEMPLATE_ID: 'template_voc56oj', 
   PUBLIC_KEY: '0Vznh9teSDLLu98Go'
 }
 
-// Social links with REAL logos
 const socials = [
   { 
     name: 'GitHub', 
-    url: 'https://github.com', 
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' 
+    url: 'https://github.com/YonasGetaw', 
+    logo: 'https://cdn-icons-png.flaticon.com/512/25/25231.png' 
   },
   { 
     name: 'LinkedIn', 
     url: 'https://linkedin.com', 
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg' 
+    logo: 'https://cdn-icons-png.flaticon.com/512/174/174857.png' 
+  },
+  { 
+    name: 'Telegram', 
+    url: 'https://t.me/ARSENAL2130', 
+    logo: 'https://cdn-icons-png.flaticon.com/512/2111/2111646.png' 
   },
   { 
     name: 'Twitter', 
-    url: 'https://twitter.com', 
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/twitter/twitter-original.svg' 
+    url: 'https://x.com/yonasgetaw5444', 
+    logo: 'https://cdn-icons-png.flaticon.com/512/5968/5968958.png' 
   },
   { 
     name: 'Instagram', 
-    url: 'https://instagram.com', 
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png' 
+    url: 'https://www.instagram.com/yonasgetaw5444', 
+    logo: 'https://cdn-icons-png.flaticon.com/512/174/174855.png' 
   }
 ]
 
-// Project types
 const projectTypes = ['Web App', 'Mobile', 'Design', 'API', 'Consulting', 'Other']
 
-// Initialize EmailJS
 onMounted(() => {
-  emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+  emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY)
 })
 
-// Ultimate methods
 const copyEmail = async () => {
   try {
     await navigator.clipboard.writeText('yonasgetaw5444@gmail.com')
@@ -379,8 +309,9 @@ const copyPhone = async () => {
 }
 
 const showNotification = (message) => {
+  if (typeof document === 'undefined') return
   const notification = document.createElement('div')
-  notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-2xl font-bold shadow-2xl animate-scale-up z-50'
+  notification.className = 'fixed top-4 right-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-heading font-bold shadow-2xl z-50 transition-all duration-300'
   notification.textContent = message
   document.body.appendChild(notification)
   
@@ -389,16 +320,7 @@ const showNotification = (message) => {
   }, 3000)
 }
 
-const scrollToForm = () => {
-  formSection.value?.scrollIntoView({ behavior: 'smooth' })
-}
-
-const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
 const sendMessage = async () => {
-  // Validate form
   if (!form.value.name || !form.value.email || !form.value.message) {
     showNotification('❌ Please fill in all required fields')
     return
@@ -408,7 +330,6 @@ const sendMessage = async () => {
   error.value = ''
 
   try {
-    // Send email using EmailJS
     const templateParams = {
       from_name: form.value.name,
       from_email: form.value.email,
@@ -416,151 +337,43 @@ const sendMessage = async () => {
       message: form.value.message,
       to_email: 'yonasgetaw5444@gmail.com',
       reply_to: form.value.email
-    };
+    }
 
-    console.log('Sending email with params:', templateParams);
-
-    // Send email
-    const result = await emailjs.send(
+    await emailjs.send(
       EMAILJS_CONFIG.SERVICE_ID,
       EMAILJS_CONFIG.TEMPLATE_ID,
       templateParams
-    );
+    )
 
-    console.log('Email sent successfully:', result);
-
-    // Reset form
-    form.value = { name: '', email: '', project: '', message: '' };
-    success.value = true;
-    
-    showNotification('✅ Message sent successfully!');
-
-    // Hide success after 5 seconds
-    setTimeout(() => {
-      success.value = false;
-    }, 5000);
-    
-  } catch (error) {
-    console.error('Error sending email:', error);
-    
-    // Show specific error message
-    if (error.text?.includes('Invalid template')) {
-      error.value = 'Email template configuration error. Please contact me directly.';
-    } else if (error.text?.includes('Service not found')) {
-      error.value = 'Email service not configured. Please contact me directly.';
-    } else {
-      error.value = 'Failed to send message. Please try again or email me directly.';
-    }
-    
-    // Fallback: Open email client after 3 seconds
-    setTimeout(() => {
-      const subject = `New Project Inquiry: ${form.value.project || 'General'}`;
-      const body = `
-Name: ${form.value.name}
-Email: ${form.value.email}
-Project Type: ${form.value.project}
-
-Message:
-${form.value.message}
-
-This message was sent from your portfolio website.
-      `.trim();
-
-      const mailtoLink = `mailto:yonasgetaw5444@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.open(mailtoLink, '_blank');
-    }, 3000);
-    
+    form.value = { name: '', email: '', project: '', message: '' }
+    success.value = true
+    showNotification('✅ Message sent successfully!')
+  } catch (err) {
+    console.error('Error sending email:', err)
+    error.value = 'Failed to send message. Click below to try again.'
   } finally {
-    sending.value = false;
+    sending.value = false
   }
 }
 
-// Auto-hide error after 10 seconds
 watch(error, (newError) => {
   if (newError) {
     setTimeout(() => {
-      error.value = '';
-    }, 10000);
+      error.value = ''
+    }, 10000)
   }
-});
+})
 </script>
 
 <style scoped>
-/* Ultimate Animations */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-20px) rotate(5deg);
-  }
+/* Modal and Overlay transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
 }
 
-@keyframes gridMove {
-  0% {
-    transform: translate(0, 0);
-  }
-  100% {
-    transform: translate(50px, 50px);
-  }
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient 3s ease infinite;
-}
-
-.animate-scale-up {
-  animation: scaleUp 0.6s ease-out;
-}
-
-@keyframes scaleUp {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Ultimate smooth transitions */
-* {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
-  border-radius: 4px;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #1e293b;
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

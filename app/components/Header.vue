@@ -1,10 +1,10 @@
 <template>
   <header 
     ref="headerEl"
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+    class="fixed z-50 transition-all duration-500 left-4 right-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-full lg:max-w-6xl rounded-full"
     :class="{
-      'bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 py-4': !isAtTop,
-      'bg-transparent py-6': isAtTop
+      'top-4 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl shadow-2xl py-3 px-2 border border-slate-200 dark:border-slate-700': !isAtTop,
+      'top-6 bg-white dark:bg-slate-800 py-4 px-4 shadow-xl border border-slate-100 dark:border-slate-700': isAtTop
     }"
   >
     <div class="container mx-auto px-6">
@@ -17,21 +17,17 @@
           >
             <!-- Animated Logo -->
             <div class="relative">
-              <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-500 group-hover:scale-105">
-                <span class="text-white font-bold text-lg">YG</span>
+              <div class="w-10 h-10 border-2 border-amber-500/50 dark:border-teal-500/50 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-500 overflow-hidden bg-slate-50 dark:bg-slate-800">
+                <img src="/fav.png" alt="Logo" class="w-full h-full object-cover" />
               </div>
-              <!-- Pulsing Ring -->
-              <div class="absolute -inset-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-1000"></div>
             </div>
             
             <!-- Logo Text -->
             <div class="hidden sm:block">
-              <h1 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-                Yonas Getaw
+              <h1 class="text-lg font-black text-slate-900 dark:text-white tracking-wider uppercase group-hover:text-amber-500 dark:group-hover:text-teal-400 transition-colors duration-300">
+                YONAS GETAW
               </h1>
-              <p class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors duration-300">
-                Full Stack Developer
-              </p>
+
             </div>
           </button>
         </div>
@@ -43,153 +39,38 @@
             :key="nav.name"
             :href="nav.href"
             @click.prevent="navigateToSection(nav.href)"
-            class="group relative px-4 py-2 rounded-xl font-serif text-3xl transition-all duration-300 cursor-pointer"
+            class="text-[11px] font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer px-4 py-2 rounded-full"
             :class="{
-              'text-blue-600  dark:text-blue-400': activeSection === nav.href.slice(1),
-              'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white': activeSection !== nav.href.slice(1)
+              'bg-amber-100 dark:bg-teal-500/20 text-amber-600 dark:text-teal-400': activeSection === nav.href.slice(1),
+              'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white': activeSection !== nav.href.slice(1)
             }"
-            @mouseenter="hoveredNav = nav.href"
-            @mouseleave="hoveredNav = null"
           >
-            <!-- Animated Background -->
-            <div 
-              class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              :class="{
-                'opacity-100': activeSection === nav.href.slice(1) || hoveredNav === nav.href
-              }"
-            ></div>
-            
-            <!-- Animated Dot -->
-            <div 
-              class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-blue-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300"
-              :class="{
-                'opacity-100': activeSection === nav.href.slice(1),
-                'scale-150': hoveredNav === nav.href
-              }"
-            ></div>
-
-            <span class="relative z-10 font-medium text-sm tracking-wide">
-              {{ nav.name }}
-            </span>
-
-            <!-- Hover Animation Line -->
-            <div 
-              class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-full"
-              :class="{
-                'w-full': activeSection === nav.href.slice(1)
-              }"
-            ></div>
+            {{ nav.name }}
           </a>
         </nav>
 
         <!-- Right Side Actions -->
-        <div class="flex items-center space-x-4">
-          <!-- ULTIMATE Theme Toggle -->
+        <div class="flex items-center space-x-4 pr-2">
+          <!-- Simple Theme Toggle -->
           <button
             @click="toggleTheme"
-            class="group relative w-14 h-14 flex items-center justify-center transition-all duration-500 hover:scale-110"
+            class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all duration-200"
             aria-label="Toggle dark mode"
           >
-            <!-- Outer Glow Ring -->
-            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            
-            <!-- Main Container -->
-            <div class="relative w-12 h-12 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 rounded-2xl shadow-2xl border border-slate-300/50 dark:border-slate-600/50 backdrop-blur-xl flex items-center justify-center transition-all duration-500 group-hover:shadow-3xl">
-              
-              <!-- Sun & Moon Icons Container -->
-              <div class="relative w-6 h-6">
-                
-                <!-- Sun Icon (Light Mode) -->
-                <svg 
-                  v-if="!isDark" 
-                  class="w-6 h-6 text-yellow-500 transform transition-all duration-700 group-hover:rotate-180 group-hover:scale-110" 
-                  fill="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <!-- Sun Core -->
-                  <circle cx="12" cy="12" r="4" fill="currentColor"/>
-                  <!-- Sun Rays -->
-                  <g fill="currentColor">
-                    <path d="M12 5L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M12 21L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M5 12L3 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M21 12L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M6.34 6.34L4.93 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M17.66 17.66L19.07 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M6.34 17.66L4.93 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </g>
-                </svg>
-
-                <!-- Moon Icon (Dark Mode) -->
-                <svg 
-                  v-else 
-                  class="w-6 h-6 text-blue-400 transform transition-all duration-700 group-hover:rotate-12 group-hover:scale-110" 
-                  fill="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <!-- Moon Body -->
-                  <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="currentColor"/>
-                  <!-- Stars -->
-                  <circle cx="17" cy="7" r="0.5" fill="white" class="animate-pulse"/>
-                  <circle cx="14" cy="5" r="0.3" fill="white" class="animate-pulse" style="animation-delay: 0.2s;"/>
-                  <circle cx="19" cy="9" r="0.4" fill="white" class="animate-pulse" style="animation-delay: 0.4s;"/>
-                </svg>
-
-              </div>
-
-              <!-- Floating Particles -->
-              <div class="absolute inset-0 pointer-events-none">
-                <!-- Light Mode Particles -->
-                <template v-if="!isDark">
-                  <div 
-                    class="absolute w-1 h-1 bg-yellow-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style="top: 20%; left: 25%; animation: float 3s ease-in-out infinite;"
-                  ></div>
-                  <div 
-                    class="absolute w-0.5 h-0.5 bg-yellow-300 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style="top: 70%; left: 75%; animation: float 4s ease-in-out infinite 1s;"
-                  ></div>
-                </template>
-                
-                <!-- Dark Mode Stars -->
-                <template v-else>
-                  <div 
-                    class="absolute w-0.5 h-0.5 bg-blue-200 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style="top: 30%; left: 70%; animation: twinkle 2s ease-in-out infinite;"
-                  ></div>
-                  <div 
-                    class="absolute w-0.3 h-0.3 bg-blue-300 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style="top: 60%; left: 30%; animation: twinkle 3s ease-in-out infinite 0.5s;"
-                  ></div>
-                </template>
-              </div>
-
-            </div>
-
-            <!-- Active State Pulse -->
-            <div 
-              class="absolute inset-0 border-2 border-yellow-400/30 dark:border-blue-400/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              :class="{
-                'animate-pulse': !isDark,
-                'animate-pulse-slow': isDark
-              }"
-            ></div>
-
+            <svg v-if="!isDark" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <svg v-else class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
           </button>
 
-          <!-- CTA Button -->
+          <!-- Professional CTA Button -->
           <button
             @click="navigateToSection('#contact')"
-            class="relative group hidden md:block"
+            class="hidden md:block px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 dark:from-teal-500 dark:to-teal-600 hover:from-amber-400 hover:to-yellow-400 dark:hover:from-teal-400 dark:hover:to-teal-500 text-slate-900 dark:text-slate-950 font-black text-[11px] tracking-widest uppercase rounded-full transition-colors duration-200 shadow-sm"
           >
-            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-            <div class="relative px-6 py-3 bg-gradient-to-r from-pink-500 to-amber-600 text-white font-semibold rounded-xl transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
-              <span class="flex items-center space-x-2">
-                <span>Let's Talk</span>
-                <span class="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-              </span>
-            </div>
+            Hire Me
           </button>
 
           <!-- Mobile Menu Button -->
@@ -201,21 +82,21 @@
               class="w-6 h-0.5 bg-slate-700 dark:bg-slate-300 rounded-full transition-all duration-300"
               :class="{
                 'rotate-45 translate-y-2': isMobileMenuOpen,
-                'group-hover:bg-blue-500': !isMobileMenuOpen
+                'group-hover:bg-amber-500 dark:group-hover:bg-teal-500': !isMobileMenuOpen
               }"
             ></div>
             <div 
               class="w-6 h-0.5 bg-slate-700 dark:bg-slate-300 rounded-full transition-all duration-300"
               :class="{
                 'opacity-0': isMobileMenuOpen,
-                'group-hover:bg-blue-500': !isMobileMenuOpen
+                'group-hover:bg-amber-500 dark:group-hover:bg-teal-500': !isMobileMenuOpen
               }"
             ></div>
             <div 
               class="w-6 h-0.5 bg-slate-700 dark:bg-slate-300 rounded-full transition-all duration-300"
               :class="{
                 '-rotate-45 -translate-y-2': isMobileMenuOpen,
-                'group-hover:bg-blue-500': !isMobileMenuOpen
+                'group-hover:bg-amber-500 dark:group-hover:bg-teal-500': !isMobileMenuOpen
               }"
             ></div>
           </button>
@@ -225,7 +106,7 @@
       <!-- Mobile Menu -->
       <div
         v-if="isMobileMenuOpen"
-        class="lg:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 mt-4 rounded-b-3xl shadow-2xl animate-slide-down"
+        class="lg:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 mt-4 rounded-b-3xl shadow-2xl animate-slide-down"
       >
         <div class="container mx-auto px-6 py-6">
           <nav class="space-y-2">
@@ -236,16 +117,16 @@
               @click.prevent="navigateToSection(nav.href)"
               class="group flex items-center space-x-4 p-4 rounded-2xl transition-all duration-300 cursor-pointer"
               :class="{
-                'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400': activeSection === nav.href.slice(1),
-                'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50': activeSection !== nav.href.slice(1)
+                'bg-amber-50 dark:bg-teal-950/20 text-amber-600 dark:text-teal-400': activeSection === nav.href.slice(1),
+                'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50': activeSection !== nav.href.slice(1)
               }"
             >
               <!-- Animated Icon -->
               <div 
                 class="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
                 :class="{
-                  'bg-blue-500 text-white': activeSection === nav.href.slice(1),
-                  'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30': activeSection !== nav.href.slice(1)
+                  'bg-amber-500 dark:bg-teal-500 text-white': activeSection === nav.href.slice(1),
+                  'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 group-hover:bg-amber-100 dark:group-hover:bg-teal-950/30': activeSection !== nav.href.slice(1)
                 }"
               >
                 <span class="text-sm">{{ nav.icon }}</span>
@@ -267,7 +148,7 @@
           <div class="mt-6 p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-2xl border border-blue-200/50 dark:border-blue-800/50">
             <button
               @click="navigateToSection('#contact')"
-              class="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 active:scale-95 flex items-center justify-center space-x-2"
+              class="w-full bg-gradient-to-r from-yellow-500 to-purple-600 dark:from-teal-500 dark:to-teal-600 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 active:scale-95 flex items-center justify-center space-x-2"
             >
               <span>Start a Project</span>
               <span class="transform group-hover:translate-x-1 transition-transform duration-300">🚀</span>
@@ -277,11 +158,6 @@
       </div>
     </div>
 
-    <!-- Progress Bar -->
-    <div 
-      class="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300"
-      :style="{ width: `${scrollProgress}%` }"
-    ></div>
   </header>
 
   <!-- Mobile Menu Backdrop -->
@@ -305,7 +181,6 @@ const activeSection = ref('home')
 const hoveredNav = ref(null)
 const isDark = ref(false)
 
-// Navigation data
 const navigation = [
   { 
     name: 'Home', 
@@ -320,22 +195,28 @@ const navigation = [
     description: 'Get to know me' 
   },
   { 
+    name: 'Resume', 
+    href: '#resume', 
+    icon: '📄',
+    description: 'My experience' 
+  },
+  { 
     name: 'Skills', 
     href: '#skills', 
     icon: '⚡',
     description: 'My expertise' 
   },
   { 
-    name: 'Services', 
-    href: '#services', 
-    icon: '💼',
-    description: 'My services' 
+    name: 'Projects', 
+    href: '#projects', 
+    icon: '🚀',
+    description: 'My portfolio work' 
   },
   { 
-    name: 'Contact', 
-    href: '#contact', 
-    icon: '📞',
-    description: 'Get in touch' 
+    name: 'Certificate', 
+    href: '#certificate', 
+    icon: '🏆',
+    description: 'My certifications' 
   }
 ]
 

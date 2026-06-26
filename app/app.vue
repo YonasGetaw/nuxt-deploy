@@ -12,7 +12,22 @@ useHead({
   },
   bodyAttrs: {
     class: 'antialiased'
-  }
+  },
+  link: [
+    {
+      rel: 'preconnect',
+      href: 'https://fonts.googleapis.com'
+    },
+    {
+      rel: 'preconnect',
+      href: 'https://fonts.gstatic.com',
+      crossorigin: ''
+    },
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap'
+    }
+  ]
 })
 
 // Create a global theme state
@@ -37,6 +52,14 @@ provide('theme', theme)
 /* Global styles */
 body {
   font-family: 'Inter', sans-serif;
+}
+
+.font-heading {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 /* Ensure smooth transitions for dark mode */

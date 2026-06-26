@@ -2,8 +2,10 @@
   <div>
     <Hero />
     <About />
+    <Resume />
     <Skills />
-    <Services />
+    <Projects />
+    <Certificate />
     <Contact />
   </div>
 </template>

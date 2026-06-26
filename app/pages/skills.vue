@@ -149,8 +149,8 @@
 
 <script setup>
 useSeoMeta({
-  title: 'Skills - John Doe',
-  description: 'Explore the technical skills, tools, and expertise of John Doe, full-stack developer.'
+  title: 'Skills - Yonas Getaw',
+  description: 'Explore the technical skills, tools, and expertise of Yonas Getaw, full-stack developer.'
 })
 
 const technicalSkills = [
